@@ -291,7 +291,7 @@ elif menu=="ℹ️ About":
     st.write("**Tech:** Python, Streamlit, Pandas. Regex + Keywords se signals pakadte hai.")
     st.warning("**Limitation:** Ye rule-based check hai, koi guarantee nahi. Shak ho to 1930 pe call karo.")
     st.write("**Future:** ML classifier + Voice Alert + WhatsApp Bot + Real NCRP Data.")
-    st.write("**Team:** SEN Group | CodeVerse 2.0")
+    st.write("**Team:** CodingWolf Group | CodeVerse 2.0")
 
 st.markdown("---")
-st.caption("THUG SLAYER | CodeVerse 2.0 | Team SEN Group | Python + Streamlit + Pandas | Helpline: 1930 | For Dada-Dadi Safety ❤️")
+st.caption("THUG SLAYER | CodeVerse 2.0 | Team CodingWolf Group | Python + Streamlit + Pandas | Helpline: 1930 | For Dada-Dadi Safety ❤️")
