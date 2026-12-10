@@ -5,7 +5,7 @@
 A digital bodyguard prototype that helps senior citizens in India check suspicious
 messages for common scams and alert their family.
 
-🔗 **Live demo:** [DEMO LINK]
+🔗 **Live demo:** https://share.stlite.net/#https://github.com/Ravan-boop/Thug_Slayer/blob/main/code.py
 
 ## 🚨 Problem
 Senior citizens lose savings to fake hospital emergencies, OTP and KYC requests,
