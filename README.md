@@ -42,7 +42,7 @@ Python · Streamlit (stlite) · Pandas · Regex rule engine · Web Speech API
 
 ## ▶️ Run locally
 pip install streamlit pandas
-streamlit run streamlit_app.py
+streamlit run code.py
 
 ## ⚠️ Limitations
 Rule-based, so it can miss new scam wording or flag harmless messages.
