@@ -1,54 +1,57 @@
 # 🛡️ THUG SLAYER — Dada-Dadi ka Scam Guard
 
-## 📌 About the Project
-Thug Slayer is a digital bodyguard prototype designed to protect senior citizens from cyber scams, fake emergency calls, phishing links, and fraud attempts. It provides real-time scam alerts, simple Hindi voice guidance, and family emergency notifications.
+**Team CodingWolf · CodeVerse 2.0 (Top 100)**
 
-## 🚨 Problem Statement
-Senior citizens are increasingly targeted by cyber fraud involving fake hospital emergencies, impersonation, OTP requests, and urgent money demands. Panic and lack of immediate verification can lead to financial losses.
+A digital bodyguard prototype that helps senior citizens in India check suspicious
+messages for common scams and alert their family.
 
-## 💡 Our Solution
-Thug Slayer screens suspicious calls and messages, detects high-risk keywords, displays color-coded alerts, provides reassuring Hindi voice warnings, and offers a one-tap Family SOS feature.
+🔗 **Live demo:** [DEMO LINK]
 
-## ✨ Key Features
-- 🔴 **Red Alert:** Warns about high-risk scam situations.
-- 🟡 **Yellow Caution:** Flags suspicious links and KYC messages.
-- 🟢 **Green Safe:** Indicates trusted family contacts.
-- 🗣️ **Hindi Voice Guidance:** Provides simple spoken scam warnings.
-- 🆘 **One-Tap Family SOS:** Alerts trusted family members.
-- 🔍 **Keyword-Based Detection:** Identifies urgency, money demands, and suspicious phrases.
+## 🚨 Problem
+Senior citizens lose savings to fake hospital emergencies, OTP and KYC requests,
+"digital arrest" calls and lottery scams. Panic leaves no time to verify.
 
-## ⚙️ Technology Stack
-- Python
-- Streamlit
-- If-Else Rule-Based Detection Engine
-- Hindi Voice Alert System
+## 💡 Solution
+Paste a suspicious SMS/WhatsApp message and get:
+- a 🔴 RED / 🟡 YELLOW / 🟢 GREEN verdict with a 0–100 risk score
+- the exact trigger phrases that were found
+- advice in Hinglish, Hindi or English
+- a 🔊 Hindi voice alert (browser text-to-speech)
+- a one-click WhatsApp message to a family member
 
-## 🔄 How It Works
-1. A call transcript or suspicious message is received.
-2. The rule-based engine scans for scam-related keywords.
-3. The system assigns a risk level.
-4. A color-coded alert and Hindi voice warning are displayed.
-5. Family SOS can be triggered for assistance.
+## ✨ Working features
+- Rule-based scam scanner (regex + keywords, 10 scam patterns)
+- Tri-colour result and risk score
+- Hindi voice alert (Web Speech API, needs a device with a Hindi voice)
+- Large-font mode for elders
+- Family Alert: prepared WhatsApp message via wa.me link
+- Scam Library (6 scam types), Scam Quiz, session Report
+- Email/password sign-in in **demo mode** (accounts live only in the browser session)
+- Pointer to the National Cyber Helpline **1930**
 
-## 🧪 Prototype Demonstration
-- **Fake Hospital Scam:** Detects urgent hospital and money requests.
-- **OTP Scam:** Warns users against sharing OTPs.
-- **Suspicious KYC/Link:** Displays Yellow Caution.
-- **Trusted Contact:** Displays Green Safe Call screen.
+## 🧭 Roadmap (not built yet)
+- Live call/SMS screening
+- One-tap SOS with live location
+- UPI fraud shield and WhatsApp scam-link guard
+- ML classifier and deepfake-voice detection
+- More Indian languages
+- Real NCRP data (hotspot map and case counts are **sample data**)
 
-## 🚀 Future Scope
-- Banking and UPI fraud protection.
-- WhatsApp scam-link detection.
-- Cybercrime Helpline 1930 integration.
-- AI voice and deepfake detection.
-- Support for multiple Indian languages.
+## ⚙️ Tech stack
+Python · Streamlit (stlite) · Pandas · Regex rule engine · Web Speech API
 
-## 👥 Team CodingWolf
-- **Team Leader:** Rakshit Bhardwaj
-- **Team Member:** Dhruv Sen
+## ▶️ Run locally
+pip install streamlit pandas
+streamlit run streamlit_app.py
 
-## 🏆 Hackathon
-**CodeVerse 2.0**
+## ⚠️ Limitations
+Rule-based, so it can miss new scam wording or flag harmless messages.
+Hotspot map, case counts and live feed are demo data. If in doubt, call 1930
+or report at cybercrime.gov.in.
 
 ## 🎯 Vision
-Protecting senior citizens through accessible, simple, and reliable digital safety tools.
+Simple, vernacular cyber-safety tools for India's senior citizens.
+
+## 👥 Team
+- Rakshit Bhardwaj (Team Leader), B.Tech CSE, VIT Bhopal
+- Dhruv Sen
