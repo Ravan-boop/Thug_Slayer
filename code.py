@@ -29,7 +29,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ============ LOGIN / SIGN-UP (demo mode) ============
+# ============ LOGIN / SIGN-UP (demo mode: accounts live only in this browser session) ============
 for _k, _v in {"user": None, "auth_tab": "Sign In", "local_users": {}}.items():
     st.session_state.setdefault(_k, _v)
 
@@ -124,14 +124,29 @@ def speak_button(text, lang="hi-IN"):
     <button id="b" style="font-size:18px;padding:12px 20px;border-radius:12px;
       border:0;background:#1D5FD8;color:#fff;font-weight:700;width:100%;cursor:pointer">
       🔊 हिंदी में सुनें</button>
+    <div id="m" style="font:14px sans-serif;color:#888;margin-top:8px"></div>
     <script>
       const t = {json.dumps(text)};
+      const m = document.getElementById('m');
+      function pick() {{
+        const v = speechSynthesis.getVoices();
+        return v.find(x => x.lang === 'hi-IN') || v.find(x => x.lang && x.lang.startsWith('hi'));
+      }}
       document.getElementById('b').onclick = () => {{
+        if (!('speechSynthesis' in window)) {{
+          m.textContent = 'Is browser me voice support nahi hai. Chrome use karo.';
+          return;
+        }}
+        const v = pick();
+        if (!v) m.textContent = 'Is device me Hindi voice installed nahi hai. Android phone ya Chrome me try karo.';
         const u = new SpeechSynthesisUtterance(t);
-        u.lang = "{lang}"; u.rate = 0.85;
-        speechSynthesis.cancel(); speechSynthesis.speak(u);
+        u.lang = 'hi-IN';
+        if (v) u.voice = v;
+        u.rate = 0.85;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
       }};
-    </script>""", height=70)
+    </script>""", height=110)
 
 def rx(pats): return [re.compile(p, re.I) for p in pats]
 CATS = {
@@ -205,6 +220,8 @@ if menu == "🏠 Home":
 elif menu == "🔍 Message Check":
     st.header("🔍 Message Check Karo")
     st.write("Koi bhi SMS / WhatsApp message paste karo. Hum batayenge wo risky hai ya nahi.")
+    st.caption("🔊 Voice test: ye neela button dabake check karo ki Hindi awaaz aa rahi hai ya nahi.")
+    speak_button("नमस्ते। थग स्लेयर आपकी सुरक्षा के लिए तैयार है।")
     cols = st.columns(3)
     samples = {"🔴 RED Try Karo": "Aapke bete ka hospital me accident ho gaya hai, turant 20000 bhejo, OTP batao", "🟡 YELLOW Try Karo": "Badhai ho! Aapne 50000 ki lottery jeeti hai, is link pe click karo", "🟢 GREEN Try Karo": "Beta: Maa, main 7 baje ghar aa raha hu, khana bana dena"}
     for col, (label, txt) in zip(cols, samples.items()):
